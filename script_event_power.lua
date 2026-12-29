@@ -1,7 +1,7 @@
 -- Event script: Sigenergy — Power Flow Trigger
 -- =============================================================================
--- Bind this script to the "Grid Active Power" LM data object (GA 1/100/1 by
--- default — update to match your LogicMachine Modbus configuration).
+-- Bind this script to the User Parameter Solar_Grid_Power_kW (tag 4004, object 4194308004), which the
+-- Modbus module updates from Sigenergy register 30005.
 --
 -- Trigger condition: "on change" (default LM event trigger)
 --

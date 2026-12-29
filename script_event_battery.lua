@@ -1,7 +1,7 @@
 -- Event script: Sigenergy — Battery SOC Trigger
 -- =============================================================================
--- Bind this script to the "[ESS] SOC" LM data object (GA 1/100/4 by default —
--- update to match your LogicMachine Modbus configuration).
+-- Bind this script to the User Parameter Solar_Battery_SOC (tag 4000, object 4194308000), which the
+-- Modbus module updates from Sigenergy register 30014.
 --
 -- Trigger condition: "on change" (default LM event trigger)
 --
