@@ -1,6 +1,6 @@
 -- =============================================================================
 -- user_library_sigenergy.lua  (User Library "sigenergy")
--- Version 3.0.0 (2026-12-29). See README "What this library does".
+-- Version 3.1.0 (2026-12-30). Change-only writes: a User Parameter is written only when its value changed (each write is a bus event). See README "What this library does".
 --
 -- Purpose: only the values LogicMachine cannot provide natively. Every input is
 -- a native object bound to a Sigenergy register by the Modbus module (2.0.0
@@ -86,8 +86,21 @@ local function readParam(name, dbg)
   return n
 end
 
+-- Change-only write support (2026-12-30): a write that would not change the value is skipped. Every write is a bus event and can fire
+-- event scripts, and most derived values do not change between triggers.
+local function sameValue(a, b)
+  if a == nil or b == nil then return false end
+  if a == true then a = 1 elseif a == false then a = 0 end
+  if b == true then b = 1 elseif b == false then b = 0 end
+  local na, nb = tonumber(a), tonumber(b)
+  if na and nb then return math.abs(na - nb) < 0.0005 end
+  return tostring(a) == tostring(b)
+end
+
 local function writeParam(name, value, dbg)
   if value == nil then return end
+  local okr, cur = pcall(GetUserParam, CBUS_NETWORK, name)
+  if okr and cur ~= nil and sameValue(cur, value) then return end
   local ok = pcall(SetUserParam, CBUS_NETWORK, name, value)
   if not ok then warnOnce("w:" .. name, "UserParam '" .. name .. "' does not exist - skipping write", dbg) end
 end
